@@ -1,0 +1,1305 @@
+
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANGO LOCAL GOVERNMENT STUDENT ASSOCIATION (ZALSA)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zalsa: {
+                            emerald: '#054a29',
+                            dark: '#022c19',
+                            light: '#0e7c46',
+                            gold: '#f59e0b',
+                            goldlight: '#fef3c7',
+                            accent: '#10b981',
+                            neutral: '#f4f7f5'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.8);
+        }
+        .id-card-gradient {
+            background: linear-gradient(135deg, #022c19 0%, #054a29 60%, #0e7c46 100%);
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #digital-id-card, #digital-id-card * {
+                visibility: visible;
+            }
+            #digital-id-card {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-zalsa-dark text-emerald-100 text-xs py-2 px-4 flex justify-between items-center border-b border-emerald-900/50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2 overflow-hidden">
+                <span class="bg-zalsa-gold text-zalsa-dark font-bold text-[10px] uppercase px-2 py-0.5 rounded-full whitespace-nowrap">Notice</span>
+                <p class="truncate text-xs">2026 ZALSA Higher Education Bursary Screening now open for all verified students across all Wards!</p>
+            </div>
+            <div class="hidden sm:flex items-center space-x-4 text-xs shrink-0">
+                <span><i class="fa-solid fa-envelope mr-1 text-zalsa-gold"></i> info@zalsa.org.ng</span>
+                <span><i class="fa-solid fa-phone mr-1 text-zalsa-gold"></i> +234 803 000 9090</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-filter backdrop-blur-lg border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                
+                <!-- BRAND / LOGO -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-full bg-zalsa-emerald flex items-center justify-center text-white shadow-md shadow-emerald-900/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-xl text-zalsa-gold"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl text-zalsa-dark tracking-tight block leading-tight">ZALSA</span>
+                        <span class="text-[10px] tracking-wider uppercase text-emerald-700 font-bold block">Zango LGA Students Association</span>
+                    </div>
+                </a>
+
+                <!-- DESKTOP NAV -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-6 text-sm font-semibold text-gray-700">
+                    <a href="#home" class="hover:text-zalsa-emerald transition-colors py-1 px-2 rounded hover:bg-emerald-50">Home</a>
+                    <a href="#leaders" class="hover:text-zalsa-emerald transition-colors py-1 px-2 rounded hover:bg-emerald-50">Leadership</a>
+                    <a href="#news" class="hover:text-zalsa-emerald transition-colors py-1 px-2 rounded hover:bg-emerald-50">News & Events</a>
+                    <a href="#portal" class="hover:text-zalsa-emerald transition-colors py-1 px-2 rounded hover:bg-emerald-50">Student Portal / ID</a>
+                    <a href="#bursary" class="hover:text-zalsa-emerald transition-colors py-1 px-2 rounded hover:bg-emerald-50">Bursary & Hub</a>
+                    <a href="#contact" class="hover:text-zalsa-emerald transition-colors py-1 px-2 rounded hover:bg-emerald-50">Wards & Contact</a>
+                </nav>
+
+                <!-- ROLE SWITCHER & ACTIONS -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-1 hidden lg:flex items-center text-xs">
+                        <span class="text-emerald-800 font-medium px-2"><i class="fa-solid fa-user-gear mr-1"></i> Mode:</span>
+                        <select id="role-select" class="bg-white border border-emerald-300 text-zalsa-dark rounded px-2 py-1 font-bold text-xs focus:outline-none focus:ring-1 focus:ring-zalsa-emerald">
+                            <option value="public">Public Visitor</option>
+                            <option value="student">Registered Student</option>
+                            <option value="admin">Executive Official</option>
+                        </select>
+                    </div>
+
+                    <a href="#portal" onclick="setActiveTab('register')" class="bg-zalsa-emerald hover:bg-zalsa-dark text-white text-xs font-bold px-4 py-2.5 rounded-lg transition shadow-sm hover:shadow-md flex items-center">
+                        <i class="fa-solid fa-id-card mr-1.5 text-zalsa-gold"></i> Get Student ID
+                    </a>
+
+                    <!-- MOBILE MENU BUTTON -->
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-zalsa-emerald p-2 text-xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MOBILE NAV CONTAINER -->
+            <div id="mobile-menu" class="hidden md:hidden pt-3 pb-2 border-t border-gray-100 mt-2 space-y-2">
+                <a href="#home" class="block py-2 px-3 text-sm font-medium hover:bg-emerald-50 rounded">Home</a>
+                <a href="#leaders" class="block py-2 px-3 text-sm font-medium hover:bg-emerald-50 rounded">Leadership</a>
+                <a href="#news" class="block py-2 px-3 text-sm font-medium hover:bg-emerald-50 rounded">News & Announcements</a>
+                <a href="#portal" class="block py-2 px-3 text-sm font-medium hover:bg-emerald-50 rounded">Student ID Portal</a>
+                <a href="#bursary" class="block py-2 px-3 text-sm font-medium hover:bg-emerald-50 rounded">Bursary & Dues</a>
+                <a href="#contact" class="block py-2 px-3 text-sm font-medium hover:bg-emerald-50 rounded">Contact & Wards</a>
+                <div class="pt-2 border-t border-gray-100">
+                    <label class="block text-xs text-gray-500 mb-1">Simulate User View:</label>
+                    <select id="mobile-role-select" class="w-full bg-emerald-50 border border-emerald-300 text-zalsa-dark rounded px-2 py-1.5 font-bold text-xs">
+                        <option value="public">Public Visitor View</option>
+                        <option value="student">Registered Student View</option>
+                        <option value="admin">Executive Official View</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT BODY -->
+    <main class="flex-grow">
+
+        <!-- 1. HERO SECTION -->
+        <section id home class="relative bg-gradient-to-br from-zalsa-dark via-zalsa-emerald to-emerald-900 text-white overflow-hidden py-16 lg:py-24">
+            <!-- Background pattern overlay -->
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 bg-emerald-800/80 border border-emerald-600/50 rounded-full px-3.5 py-1 text-xs text-emerald-200">
+                            <span class="w-2 h-2 rounded-full bg-zalsa-gold animate-ping"></span>
+                            <span class="font-semibold tracking-wide uppercase">Official Portal of ZALSA Students</span>
+                        </div>
+                        
+                        <h1 class="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                            Empowering Minds, <br/>
+                            <span class="text-zalsa-gold">Uniting Zango's Future.</span>
+                        </h1>
+                        
+                        <p class="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                            Welcome to the official digital hub of the <strong class="text-white font-semibold">Zango Local Government Student Association (ZALSA)</strong>. Connecting higher institution students across all wards with scholarships, official verification, academic resources, and unified representation.
+                        </p>
+
+                        <!-- CTA BUTTONS -->
+                        <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
+                            <a href="#portal" onclick="setActiveTab('register')" class="bg-zalsa-gold hover:bg-yellow-500 text-zalsa-dark font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition flex items-center text-sm sm:text-base">
+                                <i class="fa-solid fa-user-plus mr-2"></i> Register Membership
+                            </a>
+                            <a href="#leaders" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl transition flex items-center text-sm sm:text-base backdrop-blur-sm">
+                                <i class="fa-solid fa-users-viewfinder mr-2"></i> Meet Executives
+                            </a>
+                            <a href="#bursary" class="bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-200 font-semibold px-5 py-3.5 rounded-xl transition flex items-center text-sm sm:text-base border border-emerald-700/50">
+                                <i class="fa-solid fa-award mr-2 text-zalsa-gold"></i> Check Bursary
+                            </a>
+                        </div>
+
+                        <!-- MOTTO BADGE -->
+                        <div class="pt-4 flex items-center justify-center lg:justify-start space-x-4 text-xs text-emerald-300 border-t border-emerald-800/80 mt-6">
+                            <span><i class="fa-solid fa-handshake mr-1 text-zalsa-gold"></i> Unity</span>
+                            <span>•</span>
+                            <span><i class="fa-solid fa-book-open mr-1 text-zalsa-gold"></i> Knowledge</span>
+                            <span>•</span>
+                            <span><i class="fa-solid fa-chart-line mr-1 text-zalsa-gold"></i> Progress</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Stats Showcase Card -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-8 text-white shadow-2xl relative">
+                            <div class="absolute -top-3 -right-3 bg-zalsa-gold text-zalsa-dark font-black text-xs px-3 py-1 rounded-full shadow-lg">
+                                VERIFIED PORTAL
+                            </div>
+                            
+                            <h3 class="font-heading font-bold text-xl mb-6 text-white border-b border-white/10 pb-3 flex items-center">
+                                <i class="fa-solid fa-shield-halved text-zalsa-gold mr-2.5"></i> Association Snapshot
+                            </h3>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl p-4 text-center">
+                                    <div class="text-3xl font-heading font-extrabold text-zalsa-gold" id="stat-students">0.0000+</div>
+                                    <div class="text-xs text-emerald-200 mt-1 font-medium">Registered Students</div>
+                                </div>
+                                <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl p-4 text-center">
+                                    <div class="text-3xl font-heading font-extrabold text-white">0+</div>
+                                    <div class="text-xs text-emerald-200 mt-1 font-medium">Tertiary Institutions</div>
+                                </div>
+                                <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl p-4 text-center">
+                                    <div class="text-3xl font-heading font-extrabold text-white">0</div>
+                                    <div class="text-xs text-emerald-200 mt-1 font-medium">LGA Wards Covered</div>
+                                </div>
+                                <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl p-4 text-center">
+                                    <div class="text-3xl font-heading font-extrabold text-zalsa-gold">₦0.00+</div>
+                                    <div class="text-xs text-emerald-200 mt-1 font-medium">Bursaries Mobilized</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-white/10 text-xs text-emerald-200 flex items-center justify-between">
+                                <span><i class="fa-solid fa-check-circle text-emerald-400 mr-1"></i> Active Executive Tenure</span>
+                                <span class="bg-emerald-800/80 px-2.5 py-1 rounded-full text-white font-mono">2025/2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN NOTICE BANNER (Only Visible when Admin Mode is Selected) -->
+        <div id="admin-banner" class="hidden bg-amber-500 text-slate-900 py-3 px-4 shadow-inner">
+            <div class="container mx-auto flex items-center justify-between text-xs sm:text-sm font-semibold">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                    <span><strong>EXECUTIVE ADMIN VIEW ACTIVE:</strong> You are currently viewing simulated admin controls & member approval logs.</span>
+                </div>
+                <button onclick="setRole('public')" class="underline hover:text-white font-bold">Switch to Public View</button>
+            </div>
+        </div>
+
+        <!-- 2. EXECUTIVE LEADERSHIP SHOWCASE -->
+        <section id="leaders" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-zalsa-emerald font-bold text-xs uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">Executive Council</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Meet Our Association Leaders</h2>
+                    <p class="text-gray-600 mt-2 text-sm sm:text-base">Dedicated representatives committed to serving Zango LGA students with integrity, transparency, and vigor.</p>
+                </div>
+
+                <!-- SEARCH & FILTER BAR FOR EXECUTIVES -->
+                <div class="max-w-2xl mx-auto mb-8 flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
+                        <input type="text" id="exec-search" placeholder="Search leader by name, office, or ward..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-zalsa-emerald focus:bg-white transition">
+                    </div>
+                    <select id="exec-filter" class="bg-gray-50 border border-gray-200 text-gray-700 rounded-xl px-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zalsa-emerald">
+                        <option value="all">All Offices</option>
+                        <option value="presidency">Presidency</option>
+                        <option value="secretariat">Secretariat</option>
+                        <option value="finance">Finance & Dues</option>
+                        <option value="media">Public Relations</option>
+                    </select>
+                </div>
+
+                <!-- EXECUTIVES GRID -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="executives-grid">
+                    <!-- Dynamic rendering via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. NEWS, ANNOUNCEMENTS & CONGRESS CALENDAR -->
+        <section id="news" class="py-16 bg-slate-50 border-y border-gray-200/80">
+            <div class="container mx-auto px-4">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                    <div>
+                        <span class="text-zalsa-emerald font-bold text-xs uppercase tracking-widest bg-emerald-100/60 px-3 py-1 rounded-full">Updates & Press</span>
+                        <h2 class="font-heading text-3xl font-extrabold text-gray-900 mt-2">News & Official Announcements</h2>
+                        <p class="text-gray-600 text-sm mt-1">Stay informed on congress meetings, bursary screening dates, and student welfare news.</p>
+                    </div>
+
+                    <!-- Category Pills -->
+                    <div class="flex flex-wrap gap-2 mt-4 md:mt-0" id="news-category-pills">
+                        <button onclick="filterNews('all')" class="news-tab-btn active bg-zalsa-emerald text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-sm transition">All Posts</button>
+                        <button onclick="filterNews('Bursary')" class="news-tab-btn bg-white hover:bg-emerald-50 text-gray-700 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 transition">Bursary</button>
+                        <button onclick="filterNews('Congress')" class="news-tab-btn bg-white hover:bg-emerald-50 text-gray-700 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 transition">Congress</button>
+                        <button onclick="filterNews('Workshop')" class="news-tab-btn bg-white hover:bg-emerald-50 text-gray-700 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 transition">Workshops</button>
+                    </div>
+                </div>
+
+                <!-- NEWS CARDS GRID -->
+                <div class="grid md:grid-cols-3 gap-6" id="news-grid">
+                    <!-- JS populated cards -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. STUDENT PORTAL & DIGITAL ID CARD GENERATOR -->
+        <section id="portal" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-zalsa-emerald font-bold text-xs uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">Official Membership</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-gray-900 mt-2">Student Portal & Live Digital ID</h2>
+                    <p class="text-gray-600 text-sm mt-1">Register your ZALSA profile to automatically generate your official digital membership identity badge.</p>
+                </div>
+
+                <!-- PORTAL CONTAINER WITH TABS -->
+                <div class="max-w-5xl mx-auto bg-gray-50 border border-gray-200 rounded-2xl shadow-lg overflow-hidden">
+                    
+                    <!-- TAB HEADERS -->
+                    <div class="flex border-b border-gray-200 bg-white">
+                        <button id="tab-btn-register" onclick="setActiveTab('register')" class="flex-1 py-4 px-6 text-center text-sm font-bold border-b-2 border-zalsa-emerald text-zalsa-emerald flex items-center justify-center space-x-2 transition">
+                            <i class="fa-solid fa-user-pen"></i> <span>Membership Registration</span>
+                        </button>
+                        <button id="tab-btn-idcard" onclick="setActiveTab('idcard')" class="flex-1 py-4 px-6 text-center text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-gray-800 flex items-center justify-center space-x-2 transition">
+                            <i class="fa-solid fa-id-card"></i> <span>Live Digital Student ID</span>
+                        </button>
+                    </div>
+
+                    <!-- TAB CONTENT BODY -->
+                    <div class="p-6 sm:p-8">
+                        
+                        <!-- TAB 1: REGISTRATION FORM -->
+                        <div id="tab-register-content">
+                            <form id="zalsa-reg-form" onsubmit="handleRegistration(event)" class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Full Name (Surname First) *</label>
+                                        <input type="text" id="reg-fullname" required placeholder="e.g. Abdulkarim lawal" class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Tertiary Institution *</label>
+                                        <select id="reg-institution" required class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none">
+
+                                            <option value="select school">choose your institude</option>
+                                            <option value="FUT babura">Federal unversity of technology babura</option>
+                                            <option value="Umyu Katsina">Umaru Musa Yar'adua University (UMYU)</option>
+                                            <option value="A B U Zaria">Ahmadu Bello University (ABU) Zaria</option>
+                                            <option value="FUK Katsina">Federal University Dutsin-Ma (FUDMA)</option>
+                                            <option value="Hassan Usman Poly">Hassan Usman Katsina Polytechnic (HUKPOLY)</option>
+                                            <option value="COE Katsina">Isa Kaita College of Education</option>
+                                            <option value="Other Institution">Other Recognized Tertiary Institution</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Course of Study *</label>
+                                        <input type="text" id="reg-course" required placeholder="e.g. software engineering/ B SC Education "class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Current Academic Level *</label>
+                                        <select id="reg-level" required class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none">
+                                            <option value="100 Level / ND I">100 Level / ND I</option>
+                                            <option value="200 Level / ND II">200 Level / ND II</option>
+                                            <option value="300 Level / HND I">300 Level / HND I</option>
+                                            <option value="400 Level / HND II">400 Level / HND II</option>
+                                            <option value="500 Level / Postgrad">500 Level / Postgraduate</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Zango LGA Ward *</label>
+                                        <select id="reg-ward" required class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none">
+                                            <option value="">Select Ward</option>
+                                            <option value="Zango Ward">Zango Ward</option>
+                                            <option value="Yardaje Ward">Yardaje Ward</option>
+                                            <option value="Kawarin kudi Ward">kawarin malamai</option>
+                                            <option value="Garni Ward">Garni Ward</option>
+                                            <option value="Kawarin malamai Ward">Kawarin malamai</option>
+                                            <option value="Sara Ward">Sara Ward</option>
+                                            <option value="Walawa Ward">Walawa Ward</option>
+                                            <option value="Rogogo Ward">Rogogo ward</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Phone Number / WhatsApp *</label>
+                                        <input type="tel" id="reg-phone" required placeholder="080 1234 5678" class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none">
+                                    </div>
+
+                                </div>
+
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start space-x-3">
+                                    <input type="checkbox" id="reg-confirm" required class="mt-1 rounded text-zalsa-emerald focus:ring-zalsa-emerald">
+                                    <label for="reg-confirm" class="text-xs text-gray-700 leading-relaxed">
+                                        I hereby declare that I am an indigene of Zango Local Government Area, Katsina State, and that all information provided above is true and accurate.
+                                    </label>
+                                </div>
+
+                                <div class="flex justify-end space-x-3">
+                                    <button type="button" onclick="loadDemoStudent()" class="px-5 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl text-xs font-bold transition">
+                                        Fill Demo Sample Data
+                                    </button>
+                                    <button type="submit" class="px-6 py-2.5 bg-zalsa-emerald hover:bg-zalsa-dark text-white rounded-xl text-xs font-bold transition shadow-md flex items-center">
+                                        <i class="fa-solid fa-id-badge mr-2 text-zalsa-gold"></i> Register & Generate ID Card
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- TAB 2: DIGITAL ID CARD PREVIEW -->
+                        <div id="tab-idcard-content" class="hidden">
+                            <div class="flex flex-col items-center">
+                                
+                                <p class="text-xs text-gray-500 mb-6 text-center">Below is your live, officially formatted ZALSA Student Identity Badge. You can save or print it for congress screening.</p>
+
+                                <!-- ID CARD CANVAS CONTAINER -->
+                                <div id="digital-id-card" class="w-full max-w-md id-card-gradient text-white rounded-2xl shadow-2xl p-6 relative overflow-hidden border-2 border-zalsa-gold/60">
+                                    <!-- Decorative watermark -->
+                                    <div class="absolute -right-10 -bottom-10 opacity-10 text-white text-9xl">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+
+                                    <!-- Header -->
+                                    <div class="flex items-center justify-between border-b border-emerald-700/60 pb-3 mb-4">
+                                        <div class="flex items-center space-x-2.5">
+                                            <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center text-zalsa-dark font-extrabold text-base shadow">
+                                                Z
+                                            </div>
+                                            <div>
+                                                <h4 class="font-heading font-extrabold text-sm text-white tracking-tight leading-none">ZANGO LOCAL GOVT.</h4>
+                                                <span class="text-[9px] text-zalsa-gold uppercase font-bold tracking-wider">Students Association (ZALSA)</span>
+                                            </div>
+                                        </div>
+                                        <span class="bg-zalsa-gold text-zalsa-dark text-[9px] font-black uppercase px-2 py-0.5 rounded shadow-sm">VERIFIED</span>
+                                    </div>
+
+                                    <!-- Main Card Body -->
+                                    <div class="grid grid-cols-12 gap-4 items-center">
+                                        <!-- Photo placeholder -->
+                                        <div class="col-span-4 flex flex-col items-center">
+                                            <div class="w-24 h-24 rounded-xl bg-emerald-950 border-2 border-zalsa-gold/80 flex items-center justify-center text-emerald-300 overflow-hidden shadow-inner relative group">
+                                                <i class="fa-solid fa-user text-4xl" id="card-avatar-icon"></i>
+                                                <img id="card-user-img" class="hidden w-full h-full object-cover" alt="Student Photo">
+                                            </div>
+                                            <span class="text-[9px] text-emerald-200 mt-1 font-mono" id="id-card-number">ZALSA/2026/0001</span>
+                                        </div>
+
+                                        <!-- Details -->
+                                        <div class="col-span-8 space-y-1.5 text-xs">
+                                            <div>
+                                                <span class="text-[9px] text-emerald-300 uppercase block leading-tight">Student Name</span>
+                                                <strong id="card-name" class="font-heading text-sm text-white font-bold block truncate">Abdulkarim lawal</strong>
+                                            </div>
+                                            <div>
+                                                <span class="text-[9px] text-emerald-300 uppercase block leading-tight">Institution</span>
+                                                <span id="card-institution" class="font-semibold text-emerald-100 block truncate">FUT BABURA</span>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-1">
+                                                <div>
+                                                    <span class="text-[9px] text-emerald-300 uppercase block leading-tight">Course</span>
+                                                    <span id="card-course" class="font-medium text-emerald-100 block truncate">B SC SOFTWARE ENGINEERING</span>
+                                                </div>
+                                                <div>
+                                                    <span class="text-[9px] text-emerald-300 uppercase block leading-tight">Level</span>
+                                                    <span id="card-level" class="font-medium text-emerald-100 block">400 L</span>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <span class="text-[9px] text-emerald-300 uppercase block leading-tight">LGA Ward</span>
+                                                <span id="card-ward" class="font-semibold text-zalsa-gold block">Zango ward</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Footer / QR Code Simulation -->
+                                    <div class="mt-5 pt-3 border-t border-emerald-700/60 flex items-center justify-between text-[10px] text-emerald-200">
+                                        <div>
+                                            <span class="block text-[8px] text-emerald-400">ISSUED BY ZALSA EXECOUM</span>
+                                            <span class="font-mono text-white">VALID TILL: 00/0000</span>
+                                        </div>
+                                        
+                                        <!-- Simulated QR Code SVG -->
+                                        <div class="bg-white p-1 rounded">
+                                            <svg class="w-7 h-7 text-zalsa-dark" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M2,2H10V10H2V2M4,4V8H8V4H4M11,2H13V4H11V2M14,2H22V10H14V2M16,4V8H20V4H16M2,14H10V22H2V14M4,16V20H8V16H4M11,11H13V13H11V11M14,11H16V13H14V11M18,11H20V13H18V11M11,14H13V16H11V14M14,14H16V18H14V14M18,14H20V16H18V14M11,18H13V22H11V18M16,18H18V20H16V18M18,18H22V22H18V18Z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PRINT & ACTION BUTTONS -->
+                                <div class="mt-6 flex flex-wrap gap-3 justify-center">
+                                    <button onclick="window.print()" class="px-5 py-2.5 bg-zalsa-emerald hover:bg-zalsa-dark text-white text-xs font-bold rounded-xl shadow transition flex items-center">
+                                        <i class="fa-solid fa-print mr-2"></i> Print Student ID Card
+                                    </button>
+                                    <button onclick="copyMemberID()" class="px-5 py-2.5 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-bold rounded-xl shadow-sm transition flex items-center">
+                                        <i class="fa-solid fa-copy mr-2 text-zalsa-emerald"></i> Copy Member ID Number
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. BURSARY ELIGIBILITY CHECKER & RESOURCES HUB -->
+        <section id="bursary" class="py-16 bg-slate-50 border-t border-gray-200">
+            <div class="container mx-auto px-4">
+                
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left: Bursary Eligibility Calculator -->
+                    <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-zalsa-emerald flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading text-xl font-bold text-gray-900">Bursary Eligibility Estimator</h3>
+                                <p class="text-xs text-gray-500">Quick check for LGA educational grant requirements.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Are you an indigene of Zango LGA?</label>
+                                <select id="calc-indigene" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+                                    <option value="1">Yes, Verified Ward Resident</option>
+                                    <option value="0">No / Non-Indigene</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Institution Accreditation Status</label>
+                                <select id="calc-accred" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+                                    <option value="1">Fully Accredited Public State / Federal Institution</option>
+                                    <option value="1">Approved Private Tertiary Institution</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Current CGPA Status</label>
+                                <select id="calc-cgpa" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+                                    <option value="high">First Class / Distinction / Upper Credit (Highest Band)</option>
+                                    <option value="mid">2nd Class Upper / Lower / Merit</option>
+                                    <option value="pass">Pass / Fresh 100 Level Student</option>
+                                </select>
+                            </div>
+
+                            <button onclick="calculateBursary()" class="w-full py-3 bg-zalsa-emerald hover:bg-zalsa-dark text-white font-bold text-xs rounded-xl transition shadow">
+                                Check Eligibility Status
+                            </button>
+
+                            <!-- RESULT BOX -->
+                            <div id="bursary-result" class="hidden mt-4 p-4 rounded-xl border"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Downloadable Documents & Resources -->
+                    <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-zalsa-gold flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading text-xl font-bold text-gray-900">Student Resources & Downloads</h3>
+                                <p class="text-xs text-gray-500">Official association constitutions, forms, and past questions.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            
+                            <div class="p-3.5 border border-gray-100 rounded-xl bg-gray-50 hover:bg-emerald-50/50 transition flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fa-solid fa-file-pdf text-red-500 text-xl"></i>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-800">ZALSA Supreme Constitution (2025 Revised)</h4>
+                                        <span class="text-[10px] text-gray-500">PDF Document • 1.2 MB</span>
+                                    </div>
+                                </div>
+                                <button onclick="simulateDownload('ZALSA Constitution PDF')" class="text-xs bg-white hover:bg-zalsa-emerald hover:text-white border border-gray-200 px-3 py-1.5 rounded-lg font-semibold transition">
+                                    <i class="fa-solid fa-download mr-1"></i> Download
+                                </button>
+                            </div>
+
+                            <div class="p-3.5 border border-gray-100 rounded-xl bg-gray-50 hover:bg-emerald-50/50 transition flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fa-solid fa-file-signature text-emerald-600 text-xl"></i>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-800">Bursary Application Physical Verification Form</h4>
+                                        <span class="text-[10px] text-gray-500">Official Form • 450 KB</span>
+                                    </div>
+                                </div>
+                                <button onclick="simulateDownload('Bursary Application Form')" class="text-xs bg-white hover:bg-zalsa-emerald hover:text-white border border-gray-200 px-3 py-1.5 rounded-lg font-semibold transition">
+                                    <i class="fa-solid fa-download mr-1"></i> Download
+                                </button>
+                            </div>
+
+                            <div class="p-3.5 border border-gray-100 rounded-xl bg-gray-50 hover:bg-emerald-50/50 transition flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fa-solid fa-graduation-cap text-zalsa-gold text-xl"></i>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-800">Katsina Tertiary Scholarship Prep Guidelines</h4>
+                                        <span class="text-[10px] text-gray-500">Study Guide • 890 KB</span>
+                                    </div>
+                                </div>
+                                <button onclick="simulateDownload('Scholarship Prep Guide')" class="text-xs bg-white hover:bg-zalsa-emerald hover:text-white border border-gray-200 px-3 py-1.5 rounded-lg font-semibold transition">
+                                    <i class="fa-solid fa-download mr-1"></i> Download
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. EXECUTIVE ADMIN DASHBOARD SIMULATOR (Toggled when mode == admin) -->
+        <section id="admin-section" class="hidden py-16 bg-slate-900 text-white">
+            <div class="container mx-auto px-4">
+                
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-800">
+                    <div>
+                        <span class="bg-amber-500 text-slate-900 text-[10px] font-black uppercase px-2 py-0.5 rounded">EXECUTIVE ADMIN CONSOLE</span>
+                        <h2 class="font-heading text-2xl font-bold mt-1">Association Management Control Panel</h2>
+                    </div>
+                    <span class="text-xs text-slate-400"><i class="fa-solid fa-lock text-amber-400 mr-1"></i> Simulated Official Session</span>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    
+                    <!-- Admin Left: Member Approval Queue -->
+                    <div class="lg:col-span-7 bg-slate-800 border border-slate-700 rounded-2xl p-6">
+                        <h3 class="font-heading font-bold text-base mb-4 text-emerald-400 flex items-center">
+                            <i class="fa-solid fa-users-check mr-2"></i> Recent Student Registration Approvals
+                        </h3>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-slate-900 text-slate-400 uppercase font-mono">
+                                    <tr>
+                                        <th class="p-3">Student Name</th>
+                                        <th class="p-3">Ward</th>
+                                        <th class="p-3">Institution</th>
+                                        <th class="p-3">Status</th>
+                                        <th class="p-3">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-700" id="admin-members-list">
+                                    <!-- JS populated -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin Right: Broadcast New Official Announcement -->
+                    <div class="lg:col-span-5 bg-slate-800 border border-slate-700 rounded-2xl p-6">
+                        <h3 class="font-heading font-bold text-base mb-4 text-zalsa-gold flex items-center">
+                            <i class="fa-solid fa-bullhorn mr-2"></i> Publish Official Announcement
+                        </h3>
+
+                        <form onsubmit="handleAdminPost(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Announcement Title</label>
+                                <input type="text" id="admin-post-title" required placeholder="e.g. Notice of Emergency Congress" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-zalsa-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+                                <select id="admin-post-cat" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white">
+                                    <option value="Congress">Congress</option>
+                                    <option value="Bursary">Bursary</option>
+                                    <option value="Workshop">Workshop</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Announcement Details</label>
+                                <textarea id="admin-post-body" required rows="3" placeholder="Enter brief details..." class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-zalsa-gold"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-zalsa-gold hover:bg-yellow-500 text-zalsa-dark font-bold text-xs rounded-xl transition shadow">
+                                Publish Announcement to Live Hub
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. WARDS COVERAGE & CONTACT SECTION -->
+        <section id="contact" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                
+                <div class="grid lg:grid-cols-12 gap-10">
+                    
+                    <!-- Left: Zango LGA Wards Grid -->
+                    <div class="lg:col-span-7">
+                        <span class="text-zalsa-emerald font-bold text-xs uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full">LGA Representation</span>
+                        <h2 class="font-heading text-3xl font-extrabold text-gray-900 mt-2 mb-4">Zango LGA Wards Covered</h2>
+                        <p class="text-gray-600 text-sm mb-6">ZALSA proudly represents tertiary students originating from all official wards across Zango Local Government Secretariat.</p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="wards-grid">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Official Contact Form -->
+                    <div class="lg:col-span-5 bg-slate-50 p-6 sm:p-8 rounded-2xl border border-gray-200">
+                        <h3 class="font-heading font-bold text-xl text-gray-900 mb-1">Contact Executive Secretariat</h3>
+                        <p class="text-xs text-gray-500 mb-6">Have questions or inquiries regarding student welfare or dues?</p>
+
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Your Name</label>
+                                <input type="text" required placeholder="Enter full name" class="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Email / Phone</label>
+                                <input type="text" required placeholder="Contact phone or email" class="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Message</label>
+                                <textarea required rows="3" placeholder="Type your message..." class="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-zalsa-emerald focus:outline-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-zalsa-emerald hover:bg-zalsa-dark text-white font-bold text-xs rounded-xl shadow transition">
+                                Send Message to PRO
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EXECUTIVE PROFILE MODAL -->
+    <div id="exec-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-gray-100 transform transition-all">
+            <div class="bg-gradient-to-r from-zalsa-dark to-zalsa-emerald p-6 text-white relative">
+                <button onclick="closeExecModal()" class="absolute top-4 right-4 text-white/80 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex items-center space-x-4">
+                    <div id="modal-exec-avatar" class="w-16 h-16 rounded-full bg-zalsa-gold text-zalsa-dark flex items-center justify-center font-bold text-2xl border-2 border-white shadow">
+                        AZ
+                    </div>
+                    <div>
+                        <h3 id="modal-exec-name" class="font-heading font-extrabold text-xl">Comrade Umar Mujtaba kojo</h3>
+                        <span id="modal-exec-office" class="text-xs bg-emerald-800/80 text-zalsa-gold px-2.5 py-0.5 rounded-full font-semibold">President</span>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <span class="text-[10px] uppercase font-bold text-gray-400 block">LGA Ward & Institution</span>
+                    <p id="modal-exec-ward" class="text-sm font-semibold text-gray-800">Zango • FUT Babura</p>
+                </div>
+                <div>
+                    <span class="text-[10px] uppercase font-bold text-gray-400 block">Leader Manifesto Quote</span>
+                    <blockquote id="modal-exec-quote" class="text-xs text-gray-600 italic bg-gray-50 p-3 rounded-lg border-l-4 border-zalsa-emerald">
+                        "Dedicated to uniting all students of Zango LGA for educational excellence and equitable scholarship access."
+                    </blockquote>
+                </div>
+                <div>
+                    <span class="text-[10px] uppercase font-bold text-gray-400 block">Official Contact Info</span>
+                    <p id="modal-exec-contact" class="text-xs font-mono text-emerald-800 mt-1"><i class="fa-solid fa-envelope mr-1"></i> president@zalsa.org.ng</p>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-6 py-3 border-t border-gray-100 flex justify-end">
+                <button onclick="closeExecModal()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold rounded-lg transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION TOAST MESSAGES -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- FOOTER -->
+    <footer class="bg-zalsa-dark text-white border-t border-emerald-900 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-emerald-900/80">
+                
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-zalsa-gold flex items-center justify-center text-zalsa-dark font-extrabold">
+                            Z
+                        </div>
+                        <span class="font-heading font-extrabold text-lg text-white">ZALSA Nigeria</span>
+                    </div>
+                    <p class="text-xs text-emerald-200/80 leading-relaxed max-w-sm">
+                        Zango Local Government Student Association. Official student umbrella body fostering academic progress, solidarity, and empowerment for all indigene students.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 text-xs space-y-2">
+                    <h4 class="font-bold text-zalsa-gold uppercase tracking-wider mb-2">Quick Links</h4>
+                    <a href="#home" class="block text-emerald-200 hover:text-white transition">Home Portal</a>
+                    <a href="#leaders" class="block text-emerald-200 hover:text-white transition">Executive Cabinet</a>
+                    <a href="#news" class="block text-emerald-200 hover:text-white transition">Announcements & Press</a>
+                    <a href="#portal" class="block text-emerald-200 hover:text-white transition">Digital ID Generator</a>
+                </div>
+
+                <div class="md:col-span-4 text-xs space-y-2">
+                    <h4 class="font-bold text-zalsa-gold uppercase tracking-wider mb-2">Secretariat Location</h4>
+                    <p class="text-emerald-200"><i class="fa-solid fa-location-dot mr-1.5 text-zalsa-gold"></i> Zango LGA Secretariat Complex, Zango, Katsina State, Nigeria.</p>
+                    <p class="text-emerald-200"><i class="fa-solid fa-globe mr-1.5 text-zalsa-gold"></i> www.zalsa.org.ng</p>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-emerald-400/80">
+                <h4 class="font-bold text-zalsa-gold uppercase tracking-wider mb-2">DESIGNED BY</h4>
+                <p>&copy; Engr Abdulkarim Lawal (software engineer) All rights reserved.</p>
+                <div class="flex space-x-4 mt-2 sm:mt-0">
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook text-sm"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-twitter text-sm"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-whatsapp text-sm"></i> https://wa.me/qr/EXKNSJKZJIDBL1</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA STORES ---
+        const EXECUTIVES_DATA = [
+            {
+                id: 1,
+                name: "Comrade Umar Mujtaba Kojo",
+                office: "President",
+                category: "presidency",
+                ward: "zango ward",
+                institution: "Federal University of Technology Babura(FUTB)",
+                contact: "president@zalsa.org.ng",
+                quote: "Leading with transparency and ensuring every Zango student benefits from state bursaries.",
+                avatar: "UMK"
+            },
+           
+            // {
+            //     name: "null",
+            //     office: "null",
+            //     category: "null",
+            //     ward: "zango ward",
+            //     institution: "null",
+            //     contact: "vp@zalsa.org.ng",
+            //     quote: "Championing female education, skill acquisition workshops, and student mentorship",
+            //     avatar:"null"
+            // },
+            {
+                id: 3,
+                name: "Comrade Musbahu Mamman",
+                office: "Secretary General",
+                category: "secretariat",
+                ward: "zango ward",
+                institution: "null",
+                contact: "secgen@zalsa.org.ng",
+                quote: "Ensuring effective documentation, prompt congress notifications, and smooth administration.",
+                avatar: "MM"
+            },
+            {
+                id: 4,
+                name: "Comrade Usman Ubale",
+                office: "Public Relations Officer (PRO)",
+                category: "media",
+                ward: "zango ward",
+                institution: "null",
+                contact: "pro@zalsa.org.ng",
+                quote: "Bridging communication between the student body, LGA officials, and press outlets.",
+                avatar: "UU"
+            },
+            {
+                id: 5,
+                name: "Comrade Aminu Lawal",
+                office: "Speaker",
+                category: "finance",
+                ward: "zango ward",
+                institution: "null",
+                contact: "Speaker@zalsa.org.ng",
+                quote: "Safe-keeping association funds with absolute accountability and financial audit transparency.",
+                avatar: "AL"
+            },
+            {
+                id: 6,
+                name: "Comrade Ahmad Mutari",
+                office: "Auditor",
+                category: "finance",
+                ward: "zango ward",
+                institution: "UMYU Katsina",
+                contact: "finsec@zalsa.org.ng",
+                quote: "Streamlining membership dues collection and maintaining precise financial records.",
+                avatar: "AM"
+            }
+        ];
+
+        let ANNOUNCEMENTS_DATA = [
+            {
+                id: 101,
+                title: "ZALSA Annual Bursary Screening Exercise Announced",
+                category: "Bursary",
+                date: "March 18, 2026",
+                summary: "All verified Zango students across accredited institutions are requested to upload their clearance forms for 2026 bursaries."
+            },
+            {
+                id: 102,
+                title: "2026 Higher Education Tech Empowerment Workshop",
+                category: "Workshop",
+                date: "April 02, 2026",
+                summary: "Free 3-day digital literacy and web development bootcamp for ZALSA members taking place at Zango LGA ICT center."
+            },
+            {
+                id: 103,
+                title: "General Congress Meeting Announcement",
+                category: "Congress",
+                date: "April 15, 2026",
+                summary: "The Executive Council hereby invites all ward student leaders to the Q2 general congress meeting."
+            }
+        ];
+
+        const ZANGO_WARDS = [
+            "Zango Ward", "Yardaje Ward", "Garni Ward", "Kawarin kudi Ward",
+            "Kawarin Malamai ward", "Sara Ward", "kanda Ward", "Gwamba Ward", "Dargage Ward", "Rogogo/cidari Ward"
+        ];
+
+        let SIMULATED_MEMBERS = [
+            { name: "name surname", ward: "Yardaje Ward", inst: "UMYU Katsina", status: "Approved" },
+            { name: "name surname", ward: "Garni Ward", inst: "ABU Zaria", status: "Approved" },
+            { name: "name surname", ward: "Kawarin malamai", inst: "HUKPOLY", status: "Pending Verification" }
+        ];
+
+        // --- DOM INITIALIZATION ---
+        document.addEventListener("DOMContentLoaded", () => {
+            renderExecutives(EXECUTIVES_DATA);
+            renderNews(ANNOUNCEMENTS_DATA);
+            renderWards();
+            renderAdminMembers();
+
+            // Mobile menu toggle
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener("click", () => {
+                    mobileMenu.classList.toggle("hidden");
+                });
+            }
+
+            // Role selectors listener
+            document.getElementById("role-select").addEventListener("change", (e) => setRole(e.target.value));
+            document.getElementById("mobile-role-select").addEventListener("change", (e) => setRole(e.target.value));
+
+            // Executive Search & Filter
+            document.getElementById("exec-search").addEventListener("input", filterExecutives);
+            document.getElementById("exec-filter").addEventListener("change", filterExecutives);
+        });
+
+        // --- RENDER FUNCTIONS ---
+        function renderExecutives(list) {
+            const container = document.getElementById("executives-grid");
+            if (!container) return;
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-gray-500 text-sm">No executive leaders found matching your search.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(exec => `
+                <div class="bg-white border border-gray-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition group">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 rounded-full bg-zalsa-emerald text-zalsa-gold font-bold text-xl flex items-center justify-center border-2 border-zalsa-gold/50 shadow-inner group-hover:scale-105 transition-transform">
+                            ${exec.avatar}
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full uppercase border border-emerald-100">${exec.office}</span>
+                            <h3 class="font-heading font-bold text-lg text-gray-900 mt-1">${exec.name}</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-gray-100 space-y-1.5 text-xs text-gray-600">
+                        <p><i class="fa-solid fa-map-pin text-zalsa-emerald mr-1.5"></i> ${exec.ward}</p>
+                        <p class="truncate"><i class="fa-solid fa-building-columns text-zalsa-emerald mr-1.5"></i> ${exec.institution}</p>
+                    </div>
+
+                    <div class="mt-5 flex items-center justify-between pt-2">
+                        <span class="text-[10px] font-mono text-gray-400">Tenure 2025/2026</span>
+                        <button onclick="openExecModal(${exec.id})" class="text-xs bg-emerald-50 hover:bg-zalsa-emerald hover:text-white text-zalsa-emerald px-3 py-1.5 rounded-lg font-bold transition">
+                            View Profile <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterExecutives() {
+            const query = document.getElementById("exec-search").value.toLowerCase();
+            const category = document.getElementById("exec-filter").value;
+
+            const filtered = EXECUTIVES_DATA.filter(exec => {
+                const matchesSearch = exec.name.toLowerCase().includes(query) || 
+                                      exec.office.toLowerCase().includes(query) || 
+                                      exec.ward.toLowerCase().includes(query);
+                const matchesCat = category === "all" || exec.category === category;
+                return matchesSearch && matchesCat;
+            });
+
+            renderExecutives(filtered);
+        }
+
+        function renderNews(list) {
+            const container = document.getElementById("news-grid");
+            if (!container) return;
+
+            container.innerHTML = list.map(item => `
+                <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-emerald-100 text-zalsa-emerald text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">${item.category}</span>
+                            <span class="text-gray-400 text-xs"><i class="fa-regular fa-calendar mr-1"></i> ${item.date}</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-gray-900 mb-2 hover:text-zalsa-emerald transition leading-snug">${item.title}</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">${item.summary}</p>
+                    </div>
+                    <div class="mt-6 pt-3 border-t border-gray-100 flex justify-between items-center text-xs">
+                        <span class="text-gray-400 text-[10px]">ZALSA PRO Bureau</span>
+                        <button onclick="showToast('Opening announcement detail...')" class="font-bold text-zalsa-emerald hover:underline">Read Announcement &rarr;</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterNews(cat) {
+            // Update active pill button
+            document.querySelectorAll('.news-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-zalsa-emerald', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-white', 'text-gray-700');
+            event.target.classList.add('bg-zalsa-emerald', 'text-white');
+
+            if (cat === 'all') {
+                renderNews(ANNOUNCEMENTS_DATA);
+            } else {
+                renderNews(ANNOUNCEMENTS_DATA.filter(n => n.category === cat));
+            }
+        }
+
+        function renderWards() {
+            const container = document.getElementById("wards-grid");
+            if (!container) return;
+
+            container.innerHTML = ZANGO_WARDS.map(ward => `
+                <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 flex items-center space-x-2 text-xs font-semibold text-emerald-900">
+                    <i class="fa-solid fa-location-dot text-zalsa-gold"></i>
+                    <span>${ward}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminMembers() {
+            const container = document.getElementById("admin-members-list");
+            if (!container) return;
+
+            container.innerHTML = SIMULATED_MEMBERS.map((m, idx) => `
+                <tr class="hover:bg-slate-800/80 transition">
+                    <td class="p-3 font-semibold text-slate-200">${m.name}</td>
+                    <td class="p-3 text-slate-400">${m.ward}</td>
+                    <td class="p-3 text-slate-400">${m.inst}</td>
+                    <td class="p-3">
+                        <span class="${m.status === 'Approved' ? 'bg-emerald-900/60 text-emerald-300' : 'bg-amber-900/60 text-amber-300'} px-2 py-0.5 rounded text-[10px] font-mono">
+                            ${m.status}
+                        </span>
+                    </td>
+                    <td class="p-3">
+                        ${m.status !== 'Approved' ? `
+                            <button onclick="approveMember(${idx})" class="bg-zalsa-emerald hover:bg-emerald-600 text-white text-[10px] px-2 py-1 rounded font-bold">Approve</button>
+                        ` : `<span class="text-slate-500 text-[10px]">Verified</span>`}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- ROLE SWITCHER LOGIC ---
+        function setRole(role) {
+            document.getElementById("role-select").value = role;
+            document.getElementById("mobile-role-select").value = role;
+
+            const adminBanner = document.getElementById("admin-banner");
+            const adminSection = document.getElementById("admin-section");
+
+            if (role === "admin") {
+                adminBanner.classList.remove("hidden");
+                adminSection.classList.remove("hidden");
+                showToast("Switched to Executive Admin Control View", "warning");
+                // Smooth scroll to admin section
+                adminSection.scrollIntoView({ behavior: 'smooth' });
+            } else if (role === "student") {
+                adminBanner.classList.add("hidden");
+                adminSection.classList.add("hidden");
+                setActiveTab('idcard');
+                document.getElementById("portal").scrollIntoView({ behavior: 'smooth' });
+                showToast("Switched to Registered Student View", "info");
+            } else {
+                adminBanner.classList.add("hidden");
+                adminSection.classList.add("hidden");
+                showToast("Switched to Public Visitor View", "info");
+            }
+        }  
+
+        // --- TAB SWITCHING (PORTAL SECTION) ---
+        function setActiveTab(tab) {
+            const regBtn = document.getElementById("tab-btn-register");
+            const cardBtn = document.getElementById("tab-btn-idcard");
+            const regContent = document.getElementById("tab-register-content");
+            const cardContent = document.getElementById("tab-idcard-content");
+
+            if (tab === 'register') {
+                regBtn.classList.add("border-zalsa-emerald", "text-zalsa-emerald");
+                regBtn.classList.remove("border-transparent", "text-gray-500");
+                cardBtn.classList.remove("border-zalsa-emerald", "text-zalsa-emerald");
+                cardBtn.classList.add("border-transparent", "text-gray-500");
+
+                regContent.classList.remove("hidden");
+                cardContent.classList.add("hidden");
+            } else {
+                cardBtn.classList.add("border-zalsa-emerald", "text-zalsa-emerald");
+                cardBtn.classList.remove("border-transparent", "text-gray-500");
+                regBtn.classList.remove("border-zalsa-emerald", "text-zalsa-emerald");
+                regBtn.classList.add("border-transparent", "text-gray-500");
+
+                cardContent.classList.remove("hidden");
+                regContent.classList.add("hidden");
+            }
+        }
+
+        // --- STUDENT REGISTRATION & LIVE ID GENERATION ---
+        function handleRegistration(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("reg-fullname").value;
+            const inst = document.getElementById("reg-institution").value;
+            const course = document.getElementById("reg-course").value;
+            const level = document.getElementById("reg-level").value;
+            const ward = document.getElementById("reg-ward").value;
+
+            // Update live ID card details
+            document.getElementById("card-name").innerText = name;
+            document.getElementById("card-institution").innerText = inst;
+            document.getElementById("card-course").innerText = course;
+            document.getElementById("card-level").innerText = level;
+            document.getElementById("card-ward").innerText = ward;
+
+            // Generate dynamic random member ID
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById("id-card-number").innerText = `ZALSA/2026/${randomNum}`;
+
+            // Push to simulated member list for admin view
+            SIMULATED_MEMBERS.unshift({
+                name: name,
+                ward: ward,
+                inst: inst,
+                status: "Pending Verification"
+            });
+            renderAdminMembers();
+
+            // Switch to ID card view
+            setActiveTab('idcard');
+            showToast("Registration Successful! Your Digital ID Card is live.", "success");
+        }
+
+        function loadDemoStudent() {
+            document.getElementById("reg-fullname").value = "Amina Abubakar Zango";
+            document.getElementById("reg-institution").value = "Umyu Katsina";
+            document.getElementById("reg-course").value = "B.Sc Computer Science";
+            document.getElementById("reg-level").value = "300 Level / HND I";
+            document.getElementById("reg-ward").value = "Yardaje Ward";
+            document.getElementById("reg-phone").value = "0803 987 6543";
+            document.getElementById("reg-confirm").checked = true;
+
+            showToast("Demo student data populated!", "info");
+        }
+
+        function copyMemberID() {
+            const idText = document.getElementById("id-card-number").innerText;
+            navigator.clipboard.writeText(idText).then(() => {
+                showToast(`Copied ID (${idText}) to clipboard!`, "success");
+            }).catch(() => {
+                showToast(`Member ID: ${idText}`, "info");
+            });
+        }
+
+        // --- BURSARY ESTIMATOR ---
+        function calculateBursary() {
+            const indigene = document.getElementById("calc-indigene").value;
+            const cgpa = document.getElementById("calc-cgpa").value;
+            const resultBox = document.getElementById("bursary-result");
+
+            if (indigene === "0") {
+                resultBox.className = "mt-4 p-4 rounded-xl border bg-red-50 border-red-200 text-xs text-red-800";
+                resultBox.innerHTML = `
+                    <strong class="font-bold block mb-1"><i class="fa-solid fa-circle-xmark text-red-600 mr-1"></i> Not Eligible</strong>
+                    Bursary awards are strictly reserved for verified Zango Local Government Area indigenes.
+                `;
+            } else {
+                let amount = "₦25,000";
+                if (cgpa === "high") amount = "₦45,000 (Merit Award Band)";
+                
+                resultBox.className = "mt-4 p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-xs text-emerald-900";
+                resultBox.innerHTML = `
+                    <strong class="font-bold block mb-1 text-zalsa-emerald"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> High Bursary Eligibility Confirmed!</strong>
+                    Based on your details, you qualify for the <strong>2026 ZALSA Bursary Allowance (${amount})</strong>. Ensure your digital ID card is verified before physical screening.
+                `;
+            }
+            resultBox.classList.remove("hidden");
+        }
+
+        // --- ADMIN FUNCTIONS ---
+        function handleAdminPost(e) {
+            e.preventDefault();
+            const title = document.getElementById("admin-post-title").value;
+            const cat = document.getElementById("admin-post-cat").value;
+            const body = document.getElementById("admin-post-body").value;
+
+            ANNOUNCEMENTS_DATA.unshift({
+                id: Date.now(),
+                title: title,
+                category: cat,
+                date: "Just Now",
+                summary: body
+            });
+
+            renderNews(ANNOUNCEMENTS_DATA);
+            e.target.reset();
+            showToast("Announcement published to Live Hub!", "success");
+        }
+
+        function approveMember(idx) {
+            SIMULATED_MEMBERS[idx].status = "Approved";
+            renderAdminMembers();
+            showToast("Member successfully verified and approved!", "success");
+        }
+
+        // --- MODAL & TOAST HELPERS ---
+        function openExecModal(id) {
+            const exec = EXECUTIVES_DATA.find(e => e.id === id);
+            if (!exec) return;
+
+            document.getElementById("modal-exec-avatar").innerText = exec.avatar;
+            document.getElementById("modal-exec-name").innerText = exec.name;
+            document.getElementById("modal-exec-office").innerText = exec.office;
+            document.getElementById("modal-exec-ward").innerText = `${exec.ward} • ${exec.institution}`;
+            document.getElementById("modal-exec-quote").innerText = `"${exec.quote}"`;
+            document.getElementById("modal-exec-contact").innerHTML = `<i class="fa-solid fa-envelope mr-1"></i> ${exec.contact}`;
+
+            document.getElementById("exec-modal").classList.remove("hidden");
+        }
+
+        function closeExecModal() {
+            document.getElementById("exec-modal").classList.add("hidden");
+        }
+
+        function simulateDownload(docName) {
+            showToast(`Downloading ${docName}...`, "info");
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast("Message sent to ZALSA Executive Secretariat!", "success");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+
+            const toast = document.createElement("div");
+            let bgClass = "bg-slate-900 text-white";
+            if (type === "success") bgClass = "bg-zalsa-emerald text-white";
+            if (type === "warning") bgClass = "bg-amber-500 text-slate-900 font-bold";
+
+            toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-xl text-xs flex items-center space-x-2 transition-all transform translate-y-2 pointer-events-auto border border-white/10`;
+            toast.innerHTML = `<i class="fa-solid fa-bell text-zalsa-gold"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-4");
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
